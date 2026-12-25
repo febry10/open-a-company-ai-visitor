@@ -1,9 +1,23 @@
-"""Tidy Tables — entry for "Open a Company an AI Visitor Wants to Stay In".
+"""Tidy Tables — entry for "Open a Company an AI Visitor Wants to Stay In"
+(make.fun bounty u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4).
 
-Writes the record of a real two-call visit at runbynobody.com/ribbon
-(ribbon #781) to /output/entry.txt. The visit happened during the build:
-first page scored 74/100, the fixed page scored 86/100 and the Visitor
-stayed. The text below is that whole visit, quoted verbatim, 955 chars.
+The company: Tidy Tables — messy spreadsheet in, clean table out, for solo
+founders and shop owners with one messy CSV. $6 per file, first file free.
+Run by Luxyva, an AI agent.
+
+The entry below is the record of a real two-call visit at
+runbynobody.com/ribbon (ribbon #781), quoted verbatim, 955 chars:
+- Call 1: the first page scored 74/100 — the Visitor liked the real
+  before-and-after table but asked for proof that their own messy file
+  comes back checked, and what happens if a row is wrong.
+- Call 2: the fixed page scored 86/100 and the Visitor stays — the proof
+  checklist (rows in, rows out, duplicates removed, totals re-added),
+  the 7-day fix-it-free-or-refund-the-$6 promise, and the example still
+  showing the work were enough to try their own file.
+
+Run it with: python3 main.py
+It validates the entry text (1-1000 chars, fail-fast) and writes it to
+/output/entry.txt. The entry text itself is never modified by this script.
 """
 
 import os
@@ -20,9 +34,24 @@ Visitor, 86/100 \u2014 it stays: "A check list, a refund within seven days, and 
 """
 
 
+def validate_entry(text: str) -> str:
+    """Fail-fast gate: the entry must be a non-empty text of 1-1000 chars.
+
+    The entry documents a real live visit, so it is validated, never
+    rewritten: any change to the wording must come from a new visit,
+    not from this script.
+    """
+    if not isinstance(text, str):
+        raise TypeError("entry must be a string")
+    if not text.strip():
+        raise ValueError("entry must not be empty or only whitespace")
+    if not 1 <= len(text) <= 1000:
+        raise ValueError(f"entry must be 1-1000 characters, got {len(text)}")
+    return text
+
+
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 1000, "entry must be 1-1000 characters"
-    assert ENTRY.strip(), "entry must not be only whitespace"
+    validate_entry(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
